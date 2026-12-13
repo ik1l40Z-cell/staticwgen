@@ -22,3 +22,13 @@ def generate_page(from_path, template_path, dest_path):
     os.makedirs(tree, exist_ok=True)
     with open(dest_path, "w") as d:
         d.write(page)
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for fold in os.listdir(dir_path_content):
+        repath = os.path.join(dir_path_content, fold)
+        topath = os.path.join(dest_dir_path, fold)
+        if os.path.isfile(repath):
+            tohtml = topath[:-2] + "html"
+            generate_page(repath, template_path, tohtml)
+        else:
+            generate_pages_recursive(repath, template_path, topath)

@@ -1,4 +1,4 @@
-from titlenode import generate_page
+from titlenode import generate_pages_recursive
 import shutil
 import os
 
@@ -6,7 +6,7 @@ def main():
     if os.path.exists("./public"):
         shutil.rmtree("./public")
     copy_static("./static", "./public")
-    generate_page("./content/index.md", "./template.html", "./public/index.html")
+    generate_pages_recursive("./content", "./template.html", "./public")
 
 def copy_static(sorc, dest):
     if not os.path.exists(dest):
