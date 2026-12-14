@@ -1,12 +1,22 @@
 from titlenode import generate_pages_recursive
 import shutil
+import sys
 import os
 
 def main():
-    if os.path.exists("./public"):
-        shutil.rmtree("./public")
-    copy_static("./static", "./public")
-    generate_pages_recursive("./content", "./template.html", "./public")
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+        if not basepath.startswith("/"):
+            basepath = "/" + basepath
+        if not basepath.endswith("/"):
+            basepath = basepath + "/"
+    else:
+        basepath = "/"
+    if os.path.exists("./docs"):
+        shutil.rmtree("./docs")
+    copy_static("./static", "./docs")
+    print(f"path is {basepath}")
+    generate_pages_recursive("./content", "./template.html", "./docs", basepath)
 
 def copy_static(sorc, dest):
     if not os.path.exists(dest):
