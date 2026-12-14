@@ -1,1 +1,1 @@
-python3 src/main.py staticWgen
+python3 src/main.py staticwgen
